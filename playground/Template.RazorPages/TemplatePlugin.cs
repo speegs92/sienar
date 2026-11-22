@@ -8,7 +8,9 @@ public class TemplatePlugin : IPlugin
 	/// <inheritdoc />
 	public void Configure(SienarApplicationBuilder builder)
 	{
-		builder.AddPlugin<SienarMvcWithRazorPagesPlugin>();
+		builder
+			.AddPlugin<SienarBlazorStaticSsrPlugin>()
+			.AddBlazorStaticSsrApp<TemplateApp>();
 		builder.StartupServices.AddWebBuilderConfigurator<BuilderConfigurator>();
 	}
 }

@@ -8,7 +8,7 @@
 public interface IConfigurator<T> where T : class
 {
 	/// <summary>
-	/// Configures an instance of <c>T</c>
+	/// Configures an instance of <c>T</c>♠
 	/// </summary>
 	/// <param name="target">the instance of <c>TOptions</c> to configure</param>
 	void Configure(T target);

@@ -419,4 +419,21 @@ public static class SienarCoreExtensions
 		public string ToNormalized()
 			=> input.ToUpperInvariant();
 	}
+
+	/// <param name="e">The enum</param>
+	extension(Enum? e)
+	{
+		/// <summary>
+		/// Gets the HTML-expected value of <see cref="ReferrerPolicy"/> and <see cref="CrossOriginMode"/> members
+		/// </summary>
+		/// <returns>the value if the enum is not null and the value is defined, else null</returns>
+		public string? GetHtmlValue()
+		{
+			return e?
+				.GetType()
+				.GetField(e.ToString())?
+				.GetCustomAttribute<HtmlValueAttribute>()
+				?.Value;
+		}
+	}
 }
