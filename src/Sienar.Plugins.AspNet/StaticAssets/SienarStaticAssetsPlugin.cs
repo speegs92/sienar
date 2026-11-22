@@ -11,6 +11,6 @@ public class SienarStaticAssetsPlugin : IPlugin
 	/// <inheritdoc />
 	public void Configure(SienarApplicationBuilder builder)
 	{
-		builder.StartupServices.AddWebApplicationConfigurer<HostConfigurer>();
+		builder.StartupServices.AddWebApplicationConfigurator<HostConfigurator>();
 	}
 }

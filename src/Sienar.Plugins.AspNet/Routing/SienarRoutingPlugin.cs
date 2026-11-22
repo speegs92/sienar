@@ -11,6 +11,6 @@ public class SienarRoutingPlugin : IPlugin
 	/// <inheritdoc />
 	public void Configure(SienarApplicationBuilder builder)
 	{
-		builder.StartupServices.AddWebApplicationConfigurer<AppConfigurer>();
+		builder.StartupServices.AddWebApplicationConfigurator<AppConfigurator>();
 	}
 }

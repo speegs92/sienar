@@ -3,4 +3,4 @@
 /// <summary>
 /// Represents a distributable plugin for Sienar applications
 /// </summary>
-public interface IPlugin : IConfigurer<SienarApplicationBuilder>;
+public interface IPlugin : IConfigurator<SienarApplicationBuilder>;

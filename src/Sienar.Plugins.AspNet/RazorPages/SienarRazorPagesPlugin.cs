@@ -18,7 +18,7 @@ public class SienarRazorPagesPlugin : IPlugin
 			.AddPlugin<SienarAntiforgeryPlugin>();
 
 		builder.StartupServices
-			.AddWebBuilderConfigurer<BuilderConfigurer>()
-			.AddWebApplicationConfigurer<AppConfigurer>();
+			.AddWebBuilderConfigurator<BuilderConfigurator>()
+			.AddWebApplicationConfigurator<AppConfigurator>();
 	}
 }

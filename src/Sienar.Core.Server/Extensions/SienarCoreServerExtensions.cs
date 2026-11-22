@@ -20,36 +20,39 @@ public static class SienarCoreServerExtensions
 			var sp = scope.ServiceProvider;
 
 			var webAppBuilder = WebApplication.CreateBuilder(builder.StartupArgs);
+			webAppBuilder.Services
+				.AddSienarCore()
+				.AddSienarAspNet();
 
-			var builderConfigurers = sp.GetServices<IConfigurer<WebApplicationBuilder>>();
-			foreach (var configurer in builderConfigurers)
+			var builderConfigurators = sp.GetServices<IConfigurator<WebApplicationBuilder>>();
+			foreach (var configurator in builderConfigurators)
 			{
-				configurer.Configure(webAppBuilder);
+				configurator.Configure(webAppBuilder);
 			}
 
 			var app = webAppBuilder.Build();
 
-			var hostConfigurers = sp.GetServices<IConfigurer<WebApplication>>();
-			foreach (var configurer in hostConfigurers)
+			var hostConfigurators = sp.GetServices<IConfigurator<WebApplication>>();
+			foreach (var configurator in hostConfigurators)
 			{
-				configurer.Configure(app);
+				configurator.Configure(app);
 			}
 
-			var prioritizedMiddlewares = new PrioritizedDictionaryOfLists<IConfigurer<WebApplication>>();
-			var appConfigurers = app.Services.GetRequiredService<IEnumerable<IConfigurer<WebApplication>>>();
+			var orderedMiddlewares = new OrderedDictionaryOfLists<IConfigurator<WebApplication>>();
+			var appConfigurators = app.Services.GetRequiredService<IEnumerable<IConfigurator<WebApplication>>>();
 
-			foreach (var configurer in appConfigurers)
+			foreach (var configurator in appConfigurators)
 			{
-				var priority = configurer
+				var priority = configurator
 					.GetType()
 					.GetCustomAttribute<OrderAttribute>()?
 					.Order ?? 0;
-				prioritizedMiddlewares.AddWithPriority(
+				orderedMiddlewares.Add(
 					priority,
-					configurer);
+					configurator);
 			}
 
-			foreach (var middleware in prioritizedMiddlewares.AggregatePrioritized())
+			foreach (var middleware in orderedMiddlewares.AggregateOrdered())
 			{
 				middleware.Configure(app);
 			}
@@ -61,22 +64,22 @@ public static class SienarCoreServerExtensions
 	extension(IServiceCollection sc)
 	{
 		/// <summary>
-		/// Adds a <see cref="WebApplicationBuilder"/> configurer to the service collection
+		/// Adds a <see cref="WebApplicationBuilder"/> configurator to the service collection
 		/// </summary>
-		/// <typeparam name="T">The type of the web application builder configurer</typeparam>
+		/// <typeparam name="T">The type of the web application builder configurator</typeparam>
 		/// <returns></returns>
-		public IServiceCollection AddWebBuilderConfigurer<T>()
-			where T : class, IConfigurer<WebApplicationBuilder>
-			=> sc.AddConfigurer<T, WebApplicationBuilder>();
+		public IServiceCollection AddWebBuilderConfigurator<T>()
+			where T : class, IConfigurator<WebApplicationBuilder>
+			=> sc.AddConfigurator<T, WebApplicationBuilder>();
 
 		/// <summary>
-		/// Adds a <see cref="WebApplication"/> configurer to the service collection
+		/// Adds a <see cref="WebApplication"/> configurator to the service collection
 		/// </summary>
-		/// <typeparam name="T">The type of the web application configurer</typeparam>
+		/// <typeparam name="T">The type of the web application configurator</typeparam>
 		/// <returns></returns>
-		public IServiceCollection AddWebApplicationConfigurer<T>()
-			where T : class, IConfigurer<WebApplication>
-			=> sc.AddConfigurer<T, WebApplication>();
+		public IServiceCollection AddWebApplicationConfigurator<T>()
+			where T : class, IConfigurator<WebApplication>
+			=> sc.AddConfigurator<T, WebApplication>();
 
 		/// <summary>
 		/// Adds services necessary to use Sienar with MVC apps

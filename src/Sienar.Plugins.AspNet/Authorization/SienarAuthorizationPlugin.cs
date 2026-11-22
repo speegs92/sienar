@@ -15,7 +15,7 @@ public class SienarAuthorizationPlugin : IPlugin
 		builder.AddPlugin<SienarAuthenticationPlugin>();
 
 		builder.StartupServices
-			.AddWebBuilderConfigurer<WebBuilderConfigurer>()
-			.AddWebApplicationConfigurer<AppConfigurer>();
+			.AddWebBuilderConfigurator<WebBuilderConfigurator>()
+			.AddWebApplicationConfigurator<AppConfigurator>();
 	}
 }

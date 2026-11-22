@@ -13,9 +13,9 @@ public class SienarAuthenticationPlugin : IPlugin
 	public void Configure(SienarApplicationBuilder builder)
 	{
 		builder.StartupServices
-			.AddWebBuilderConfigurer<WebBuilderConfigurer>()
-			.AddWebApplicationConfigurer<AppConfigurer>()
-			.AddConfigurer<AspNetAuthenticationBuilderConfigurer, AuthenticationBuilder>()
-			.AddConfigurer<ServiceConfigurer, AuthenticationOptions>();
+			.AddWebBuilderConfigurator<WebBuilderConfigurator>()
+			.AddWebApplicationConfigurator<AppConfigurator>()
+			.AddConfigurator<AspNetAuthenticationBuilderConfigurator, AuthenticationBuilder>()
+			.AddConfigurator<ServiceConfigurator, AuthenticationOptions>();
 	}
 }

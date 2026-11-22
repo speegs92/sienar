@@ -20,7 +20,7 @@ public class SienarDbContext<TUser> : DbContext, ISienarDbContext<TUser>
 	protected override void OnModelCreating(ModelBuilder builder)
 	{
 		builder
-			.ApplyConfiguration(new SienarUserEntityConfigurer<TUser>())
-			.ApplyConfiguration(new LockoutReasonEntityConfigurer<TUser>());
+			.ApplyConfiguration(new SienarUserEntityConfigurator<TUser>())
+			.ApplyConfiguration(new LockoutReasonEntityConfigurator<TUser>());
 	}
 }

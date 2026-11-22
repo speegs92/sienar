@@ -18,9 +18,9 @@ public class SienarMvcPlugin : IPlugin
 			.AddPlugin<SienarAntiforgeryPlugin>();
 
 		builder.StartupServices
-			.AddWebBuilderConfigurer<BuilderConfigurer>()
-			.AddWebApplicationConfigurer<AppConfigurer>()
-			.AddConfigurer<MvcBuilderConfigurer, IMvcBuilder>()
-			.AddConfigurer<MvcOptionsConfigurer, MvcOptions>();
+			.AddWebBuilderConfigurator<BuilderConfigurator>()
+			.AddWebApplicationConfigurator<AppConfigurator>()
+			.AddConfigurator<MvcBuilderConfigurator, IMvcBuilder>()
+			.AddConfigurator<MvcOptionsConfigurator, MvcOptions>();
 	}
 }

@@ -2,7 +2,7 @@
 
 namespace Sienar.Identity.Data;
 
-internal class SienarUserEntityConfigurer<T> : IEntityTypeConfiguration<T>
+internal class SienarUserEntityConfigurator<T> : IEntityTypeConfiguration<T>
 	where T : class, ISienarIdentityUser<T>
 {
 	/// <inheritdoc />

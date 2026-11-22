@@ -13,9 +13,9 @@ public class SienarAntiforgeryPlugin : IPlugin
 	public void Configure(SienarApplicationBuilder builder)
 	{
 		builder.StartupServices
-			.AddWebBuilderConfigurer<WebBuilderConfigurer>()
-			.AddWebApplicationConfigurer<AppAntiforgeryMiddlewareConfigurer>()
-			.AddWebApplicationConfigurer<AppAntiforgeryCookieMiddlewareConfigurer>()
-			.AddConfigurer<ServiceConfigurer, AntiforgeryOptions>();
+			.AddWebBuilderConfigurator<WebBuilderConfigurator>()
+			.AddWebApplicationConfigurator<AppAntiforgeryMiddlewareConfigurator>()
+			.AddWebApplicationConfigurator<AppAntiforgeryCookieMiddlewareConfigurator>()
+			.AddConfigurator<ServiceConfigurator, AntiforgeryOptions>();
 	}
 }

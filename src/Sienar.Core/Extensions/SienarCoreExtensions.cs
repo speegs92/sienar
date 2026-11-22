@@ -32,15 +32,15 @@ public static class SienarCoreExtensions
 		}
 
 		/// <summary>
-		/// Adds a configurer to the service collection
+		/// Adds a configurator to the service collection
 		/// </summary>
-		/// <typeparam name="TConfigurer">The type of the configurer to add</typeparam>
-		/// <typeparam name="TOptions">The type of the options the configurer configures</typeparam>
+		/// <typeparam name="TConfigurator">The type of the configurator to add</typeparam>
+		/// <typeparam name="TOptions">The type of the options the configurator configures</typeparam>
 		/// <returns>the service collection</returns>
-		public IServiceCollection AddConfigurer<TConfigurer, TOptions>()
-			where TConfigurer : class, IConfigurer<TOptions>
+		public IServiceCollection AddConfigurator<TConfigurator, TOptions>()
+			where TConfigurator : class, IConfigurator<TOptions>
 			where TOptions : class
-			=> sc.AddScoped<IConfigurer<TOptions>, TConfigurer>();
+			=> sc.AddScoped<IConfigurator<TOptions>, TConfigurator>();
 
 		/// <summary>
 		/// Adds an access validator for the given <c>TRequest</c>

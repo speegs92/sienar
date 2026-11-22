@@ -18,10 +18,10 @@ public class SienarMvcWithRazorPagesPlugin : IPlugin
 			.AddPlugin<SienarAntiforgeryPlugin>();
 
 		builder.StartupServices
-			.AddWebBuilderConfigurer<BuilderConfigurer>()
-			.AddWebApplicationConfigurer<AspNet.RazorPages.AppConfigurer>()
-			.AddWebApplicationConfigurer<AspNet.Mvc.AppConfigurer>()
-			.AddConfigurer<AspNet.Mvc.MvcBuilderConfigurer, IMvcBuilder>()
-			.AddConfigurer<AspNet.Mvc.MvcOptionsConfigurer, MvcOptions>();
+			.AddWebBuilderConfigurator<BuilderConfigurator>()
+			.AddWebApplicationConfigurator<AspNet.RazorPages.AppConfigurator>()
+			.AddWebApplicationConfigurator<AspNet.Mvc.AppConfigurator>()
+			.AddConfigurator<AspNet.Mvc.MvcBuilderConfigurator, IMvcBuilder>()
+			.AddConfigurator<AspNet.Mvc.MvcOptionsConfigurator, MvcOptions>();
 	}
 }
