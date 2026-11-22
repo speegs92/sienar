@@ -15,6 +15,15 @@ public readonly struct CssBuilder
 	public CssBuilder() {}
 
 	/// <summary>
+	/// Creates a new instance of <c>CssBuilder</c>
+	/// </summary>
+	/// <param name="classes">The initial classes to add</param>
+	public CssBuilder(string classes)
+	{
+		_sb.Append(classes);
+	}
+
+	/// <summary>
 	/// Adds the given classes to the <c>CssBuilder</c>
 	/// </summary>
 	/// <param name="classes">The classes to add</param>
@@ -48,5 +57,14 @@ public readonly struct CssBuilder
 		}
 
 		return this;
+	}
+
+	/// <summary>
+	/// builds the final CSS string
+	/// </summary>
+	/// <returns>the CSS string</returns>
+	public string Build()
+	{
+		return _sb.ToString();
 	}
 }

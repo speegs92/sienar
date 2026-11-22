@@ -11,5 +11,6 @@
 		<Project Path="src/Sienar.Plugins.BlazorStaticSsr/Sienar.Plugins.BlazorStaticSsr.csproj" />
 		<Project Path="src/Sienar.Plugins.Identity/Sienar.Plugins.Identity.csproj" />
 		<Project Path="src/Sienar.EntityFramework/Sienar.EntityFramework.csproj" />
+		<Project Path="src/Sienar.Ui/Sienar.Ui.csproj" />
 	</Folder>
 </Solution>
