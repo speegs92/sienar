@@ -1,12 +1,16 @@
 // ReSharper disable once CheckNamespace
+
+using Microsoft.AspNetCore.Components.Rendering;
+
 namespace Sienar.Ui;
 
 /// <summary>
-/// A basic HTML button
+/// A button
 /// </summary>
-public partial class Button
+public class Button : DynamicElement
 {
-	private CssBuilder Css => new CssBuilder("button")
+	/// <inheritdoc />
+	protected override string Css => new CssBuilder("button")
 		.AddClasses(Attributes)
 		.AddClasses($"is-{Color?.GetHtmlValue()}", Color.HasValue)
 		.AddClasses($"is-{Size?.GetHtmlValue()}", Size.HasValue)
@@ -19,7 +23,8 @@ public partial class Button
 		.AddClasses("is-focused", Focused)
 		.AddClasses("is-active", Active)
 		.AddClasses("is-loading", Loading)
-		.AddClasses("is-static", Static);
+		.AddClasses("is-static", Static)
+		.Build();
 
 	/// <summary>
 	/// The button's theme color
@@ -102,15 +107,10 @@ public partial class Button
 	[Parameter]
 	public string? Href { get; set; }
 
-	/// <summary>
-	/// The child content
-	/// </summary>
-	[Parameter]
-	public RenderFragment? ChildContent { get; set; }
-
-	/// <summary>
-	/// The developer-provided attributes for the underlying HTML element
-	/// </summary>
-	[Parameter(CaptureUnmatchedValues = true)]
-	public IReadOnlyDictionary<string, object>? Attributes { get; set; }
+	/// <inheritdoc />
+	protected override void BuildRenderTree(RenderTreeBuilder builder)
+	{
+		Tag ??= string.IsNullOrEmpty(Href) ? "button" : "a";
+		base.BuildRenderTree(builder);
+	}
 }

@@ -1,9 +1,0 @@
-@* ReSharper disable once CheckNamepsace *@
-@namespace Sienar.Ui
-
-<DynamicElement
-	Tag="@(string.IsNullOrEmpty(Href) ? "button" : "a")"
-	class="@Css.Build()"
-	@attributes="@Attributes">
-	@ChildContent
-</DynamicElement>
