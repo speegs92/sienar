@@ -29,12 +29,24 @@ public class DynamicElement : ComponentBase
 	[Parameter]
 	public RenderFragment? ChildContent { get; set; }
 
+	/// <summary>
+	/// Creates the CSS classes for the dynamic element
+	/// </summary>
+	public virtual string Css => string.Empty;
+
 	/// <inheritdoc />
 	protected override void BuildRenderTree(RenderTreeBuilder builder)
 	{
 		builder.OpenElement(0, Tag ?? DefaultTag);
 		builder.AddMultipleAttributes(1, Attributes);
-		builder.AddContent(2, ChildContent);
+
+		var css = Css;
+		if (!string.IsNullOrEmpty(css))
+		{
+			builder.AddAttribute(2, "class", css);
+		}
+
+		builder.AddContent(3, ChildContent);
 		builder.CloseElement();
 	}
 }
