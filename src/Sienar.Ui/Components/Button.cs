@@ -1,7 +1,4 @@
 // ReSharper disable once CheckNamespace
-
-using Microsoft.AspNetCore.Components.Rendering;
-
 namespace Sienar.Ui;
 
 /// <summary>
@@ -108,9 +105,8 @@ public class Button : DynamicElement
 	public string? Href { get; set; }
 
 	/// <inheritdoc />
-	protected override void BuildRenderTree(RenderTreeBuilder builder)
+	protected override void OnInitialized()
 	{
 		Tag ??= string.IsNullOrEmpty(Href) ? "button" : "a";
-		base.BuildRenderTree(builder);
 	}
 }
