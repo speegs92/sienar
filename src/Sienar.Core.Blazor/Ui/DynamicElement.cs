@@ -30,9 +30,14 @@ public class DynamicElement : ComponentBase
 	public RenderFragment? ChildContent { get; set; }
 
 	/// <summary>
+	/// Whether the element should honor any provided child content
+	/// </summary>
+	protected bool HasChildContent = true;
+
+	/// <summary>
 	/// Creates the CSS classes for the dynamic element
 	/// </summary>
-	public virtual string Css => string.Empty;
+	protected virtual string Css => string.Empty;
 
 	/// <inheritdoc />
 	protected override void BuildRenderTree(RenderTreeBuilder builder)
@@ -46,7 +51,11 @@ public class DynamicElement : ComponentBase
 			builder.AddAttribute(2, "class", css);
 		}
 
-		builder.AddContent(3, ChildContent);
+		if (HasChildContent)
+		{
+			builder.AddContent(3, ChildContent);
+		}
+
 		builder.CloseElement();
 	}
 }
