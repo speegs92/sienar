@@ -7,8 +7,6 @@
 		<Project Path="src/Sienar.Core.Client/Sienar.Core.Client.csproj" />
 		<Project Path="src/Sienar.Core.Server/Sienar.Core.Server.csproj" />
 		<Project Path="src/Sienar.Core/Sienar.Core.csproj" />
-		<Project Path="src/Sienar.Plugins.AspNet/Sienar.Plugins.AspNet.csproj" />
-		<Project Path="src/Sienar.Plugins.BlazorStaticSsr/Sienar.Plugins.BlazorStaticSsr.csproj" />
 		<Project Path="src/Sienar.Plugins.Identity/Sienar.Plugins.Identity.csproj" />
 		<Project Path="src/Sienar.EntityFramework/Sienar.EntityFramework.csproj" />
 		<Project Path="src/Sienar.Ui/Sienar.Ui.csproj" />

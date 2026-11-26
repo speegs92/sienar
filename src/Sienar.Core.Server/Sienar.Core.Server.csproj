@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
 
 	<PropertyGroup>
 		<TargetFramework>net10.0</TargetFramework>
@@ -38,10 +38,23 @@
 			Include="Sienar.Core" Version="0.1.0"/>
 		<ProjectReference
 			Condition=" '$(Configuration)' != 'Release' "
+			Include="..\Sienar.Core.Client\Sienar.Core.Client.csproj" />
+		<PackageReference
+			Condition=" '$(Configuration)' == 'Release' "
+			Include="Sienar.Core.Client" Version="0.1.0"/>
+		<ProjectReference
+			Condition=" '$(Configuration)' != 'Release' "
 			Include="..\Sienar.EntityFramework\Sienar.EntityFramework.csproj" />
 		<PackageReference
 			Condition=" '$(Configuration)' == 'Release' "
 			Include="Sienar.EntityFramework" Version="0.1.0"/>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <AdditionalFiles Include="Ui\StaticSsrApp.razor" />
+	  <AdditionalFiles Include="Ui\StaticSsrFound.razor" />
+	  <AdditionalFiles Include="Ui\StaticSsrRoutes.razor" />
+	  <AdditionalFiles Include="Ui\_Imports.razor" />
 	</ItemGroup>
 
 </Project>

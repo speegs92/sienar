@@ -1,4 +1,5 @@
 using System.Reflection;
+using Sienar.Plugins.BlazorStaticSsr;
 
 namespace Sienar.Extensions;
 
@@ -58,6 +59,22 @@ public static class SienarCoreServerExtensions
 			}
 
 			return app;
+		}
+
+		/// <summary>
+		/// Adds the specified <see cref="BlazorApp"/> type as a Blazor Static SSR app
+		/// </summary>
+		/// <typeparam name="T">The derived <see cref="BlazorApp"/></typeparam>
+		/// <returns>the Sienar application builder</returns>
+		public SienarApplicationBuilder AddBlazorStaticSsrApp<T>()
+			where T : BlazorApp
+		{
+			builder.StartupServices
+				.AddWebBuilderConfigurator<BlazorAppWebBuilderConfigurator<T>>()
+				.AddWebApplicationConfigurator<AppConfigurator<T>>()
+				.AddSingleton<T>();
+
+			return builder;
 		}
 	}
 

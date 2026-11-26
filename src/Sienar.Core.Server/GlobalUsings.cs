@@ -1,4 +1,5 @@
 global using Microsoft.AspNetCore.Builder;
+global using Microsoft.AspNetCore.Components;
 global using Microsoft.AspNetCore.Mvc;
 global using Microsoft.EntityFrameworkCore;
 global using Microsoft.Extensions.DependencyInjection;
@@ -11,5 +12,6 @@ global using Sienar;
 global using Sienar.Configuration;
 global using Sienar.Data;
 global using Sienar.Email;
+global using Sienar.Extensions;
 global using Sienar.Infrastructure;
 global using Sienar.Security;
