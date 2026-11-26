@@ -31,6 +31,6 @@
 		<ProjectReference Condition=" '$(Configuration)' != 'Release' " Include="..\Sienar.Core.Client\Sienar.Core.Client.csproj" />
 		<PackageReference
 			Condition=" '$(Configuration)' == 'Release' "
-			Include="Sienar.Core.Blazor" Version="0.1.0"/>
+			Include="Sienar.Core.Client" Version="0.1.0"/>
 	</ItemGroup>
 </Project>
