@@ -5,7 +5,7 @@ namespace Sienar.Ui;
 /// <summary>
 /// Renders the found page view
 /// </summary>
-public partial class StaticSsrFound
+public partial class ServerFound
 {
 	private Type _lastPageType = null!;
 	private Type _layout = null!;

@@ -50,11 +50,4 @@
 			Include="Sienar.EntityFramework" Version="0.1.0"/>
 	</ItemGroup>
 
-	<ItemGroup>
-	  <AdditionalFiles Include="Ui\StaticSsrApp.razor" />
-	  <AdditionalFiles Include="Ui\StaticSsrFound.razor" />
-	  <AdditionalFiles Include="Ui\StaticSsrRoutes.razor" />
-	  <AdditionalFiles Include="Ui\_Imports.razor" />
-	</ItemGroup>
-
 </Project>

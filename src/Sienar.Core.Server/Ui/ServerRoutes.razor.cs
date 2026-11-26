@@ -5,7 +5,7 @@ namespace Sienar.Ui;
 /// <summary>
 /// The Sienar client-side routing entrypoint
 /// </summary>
-public partial class StaticSsrRoutes<T>
+public partial class ServerRoutes<T>
 {
 	private Assembly _rootAssembly = null!;
 	private List<Assembly> _routableAssemblies = null!;

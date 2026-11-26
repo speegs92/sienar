@@ -24,7 +24,7 @@ public class AppConfigurator<T> : IConfigurator<WebApplication>
 	/// <inheritdoc />
 	public void Configure(WebApplication webApplication)
 	{
-		var builder = webApplication.MapRazorComponents<StaticSsrApp<T>>();
+		var builder = webApplication.MapRazorComponents<ServerBlazorApp<T>>();
 
 		foreach (var assembly in _blazorApp.RoutableAssemblies)
 		{
