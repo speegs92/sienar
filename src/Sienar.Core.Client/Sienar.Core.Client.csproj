@@ -6,7 +6,7 @@
 		<RootNamespace>Sienar</RootNamespace>
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 
-		<PackageId>Sienar.Core.Blazor</PackageId>
+		<PackageId>Sienar.Core.Client</PackageId>
 		<Title>Sienar.Core.Blazor</Title>
 		<PackageVersion>0.1.0</PackageVersion>
 		<PackageReleaseNotes>Initial release</PackageReleaseNotes>
