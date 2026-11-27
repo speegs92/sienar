@@ -8,12 +8,13 @@ namespace Sienar.Extensions;
 /// </summary>
 public static class SienarCoreServerExtensions
 {
+	/// <param name="builder">The Sienar application builder</param>
 	extension(SienarApplicationBuilder builder)
 	{
 		/// <summary>
 		/// Builds the final application and returns it
 		/// </summary>
-		/// <returns></returns>
+		/// <returns>the built application</returns>
 		public WebApplication BuildWebApplication()
 		{
 			var container = builder.StartupServices.BuildServiceProvider();
