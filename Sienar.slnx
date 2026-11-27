@@ -1,5 +1,6 @@
 <Solution>
 	<Folder Name="/playground/">
+		<Project Path="playground/Template.Client/Template.Client.csproj" />
 		<Project Path="playground/Template.Data/Template.Data.csproj" />
 		<Project Path="playground/Template.Server/Template.Server.csproj" />
 	</Folder>
