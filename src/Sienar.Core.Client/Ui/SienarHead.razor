@@ -1,0 +1,32 @@
+<meta charset="@App.Charset"/>
+
+@foreach (var meta in App.MetaProvider.AggregateOrdered())
+{
+	<meta
+		name="@meta.Name"
+		content="@meta.Content"/>
+}
+
+@foreach (var stylesheet in App.StyleProvider.AggregateOrdered())
+{
+	<link
+		href="@stylesheet.Href"
+		crossorigin="@stylesheet.CrossOriginMode.GetHtmlValue()"
+		referrerpolicy="@stylesheet.ReferrerPolicy.GetHtmlValue()"
+		integrity="@stylesheet.Integrity"
+		rel="stylesheet"/>
+}
+
+@foreach (var script in App.ScriptProvider.AggregateOrdered())
+{
+	<script
+		type="@script.GetScriptType()"
+		src="@script.Src"
+		crossorigin="@script.CrossOriginMode.GetHtmlValue()"
+		referrerpolicy="@script.ReferrerPolicy.GetHtmlValue()"
+		integrity="@script.Integrity"
+		async="@script.IsAsync"
+		defer="@script.ShouldDefer"></script>
+}
+
+<HeadOutlet/>
