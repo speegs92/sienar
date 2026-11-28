@@ -34,14 +34,8 @@ public static class SienarCoreServerExtensions
 
 			var app = webAppBuilder.Build();
 
-			var hostConfigurators = sp.GetServices<IConfigurator<WebApplication>>();
-			foreach (var configurator in hostConfigurators)
-			{
-				configurator.Configure(app);
-			}
-
 			var orderedMiddlewares = new OrderedDictionaryOfLists<IConfigurator<WebApplication>>();
-			var appConfigurators = app.Services.GetRequiredService<IEnumerable<IConfigurator<WebApplication>>>();
+			var appConfigurators = sp.GetServices<IConfigurator<WebApplication>>();
 
 			foreach (var configurator in appConfigurators)
 			{
