@@ -1,4 +1,5 @@
 ﻿using Sienar.Plugins;
+using Template.Data;
 using Template.RazorPages.Configuration;
 
 namespace Template.RazorPages;
@@ -9,7 +10,8 @@ public class TemplatePlugin : IPlugin
 	public void Configure(SienarApplicationBuilder builder)
 	{
 		builder
-			.AddPlugin<SienarBlazorStaticSsrPlugin>()
+			.AddPlugin<SienarMvcWithRazorPagesPlugin>()
+			.AddPlugin<SienarIdentityPlugin<AppUser>>()
 			.AddBlazorStaticSsrApp<TemplateApp>();
 		builder.StartupServices.AddWebBuilderConfigurator<BuilderConfigurator>();
 	}
